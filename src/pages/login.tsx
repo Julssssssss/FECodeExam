@@ -1,45 +1,49 @@
-import { use, useState } from "react";
-import api from "../api/axios";
+import { useState } from "react";
+import "../App.css";
+import { usernameValidation, passwordValidation } from "../services/loginValidation";
+//import LoginValidation from "../services/loginValidation";
+
 
 const Login = () => {
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const [error, setError] = useState('');
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
 
-    const handleLogin = async () => {
-        try {
-            const res = await api.post('/login', { 
-                email,
-                password
-            });
-            localStorage.setItem('token', res.data.access_token);
-            localStorage.setItem('user', JSON.stringify(res.data.user)); 
-
-            window.location.href = "/";
-
-    } catch (err) {
-        setError('Login failed');
+  const handleLogin = () => {
+    if(usernameValidation() && passwordValidation()){
+      
     }
-};
-    return (
-    <div>
-      <h2>Login</h2>
+  }
+  
+  // console.log("ponkidots",usernameValidation());
+  // console.log("du30",passwordValidation());
 
-      {error && <p style={{ color: "red" }}>{error}</p>}
+  return(
+    <> 
+      <div className="loginParent">
+        <h1>Login</h1>
 
-      <input
-        placeholder="Email"
-        onChange={(e) => setEmail(e.target.value)}
-      />
+        <div className="loginSubParent">
+          <input 
+            type="email"
+            placeholder="Enter email"
+            value={username} onChange={(e) => setUsername(e.target.value)}
+          />
+          
+          <input
+            type="password"
+            placeholder="Enter password"
+            value={password} onChange={(e) => setPassword(e.target.value)}
+          />
 
-      <input
-        type="password"
-        placeholder="Password"
-        onChange={(e) => setPassword(e.target.value)}
-      />
+          <button
+            onClick={() => {handleLogin()}}>
+              Login
+          </button>
 
-      <button onClick={handleLogin}>Login</button>
-    </div>
+        </div>
+      </div>
+    </>
   );
-};
+  
+}
 export default Login;
